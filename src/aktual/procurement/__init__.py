@@ -1,0 +1,1 @@
+"""Procurement and inventory domain."""

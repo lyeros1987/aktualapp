@@ -1,0 +1,1 @@
+"""Evidence metadata domain."""

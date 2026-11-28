@@ -99,9 +99,10 @@ riesgo de acceso por fuerza bruta.
   minutos.
 - **Mientras** una cuenta esté bloqueada, **cuando** se intente iniciar sesión,
   **entonces** el sistema deberá impedir el acceso aunque la contraseña sea válida.
-- **Cuando** una persona complete un inicio de sesión válido, **entonces** el sistema
-  deberá determinar si la secuencia de intentos fallidos debe reiniciarse según la
-  política aprobada.
+- **Cuando** una persona complete un inicio de sesión válido, **entonces** el
+  contador de intentos fallidos deberá reiniciarse.
+- **Cuando** un SuperAdmin autorizado solicite el desbloqueo anticipado,
+  **entonces** la cuenta deberá habilitarse y el cambio deberá quedar auditado.
 
 ### Requirement: RF-IAM-03 — Expiración y control de sesiones
 
@@ -164,9 +165,9 @@ externa que no haya firmado el acuerdo obligatorio.
 
 #### Scenario: Criterios de aceptación
 
-- **Cuando** un instalador, carpintero o subcontratista externo acceda por primera
-  vez, **entonces** el sistema deberá exigir la lectura y aceptación del acuerdo
-  aplicable.
+- **Cuando** una persona obligada a firmar (externa o interna con acceso a datos
+  de clientes) acceda por primera vez, **entonces** el sistema deberá exigir la
+  lectura y aceptación del acuerdo aplicable.
 - **Mientras** el acuerdo obligatorio no esté firmado, **cuando** la persona
   intente aceptar una asignación o consultar la dirección del cliente, **entonces**
   el sistema deberá impedir el acceso a esos datos.
@@ -200,7 +201,8 @@ vinculada a su identidad y proyecto.
 #### Scenario: Criterios de aceptación
 
 - **Cuando** el vendedor invite a un cliente con un proyecto disponible para revisión,
-  **entonces** el sistema deberá generar un acceso temporal único.
+  **entonces** el sistema deberá generar un acceso temporal único con vigencia de
+  siete días, usos ilimitados hasta expirar y revocación disponible.
 - **Cuando** el cliente utilice el acceso temporal válido, **entonces** deberá poder
   consultar únicamente propuestas, diseños y especificaciones de su proyecto.
 - **Cuando** el cliente utilice el acceso expirado, revocado o inválido, **entonces**
@@ -240,8 +242,8 @@ proyecto o cliente fuera de su ámbito autorizado.
    redactados en español y disponer de códigos de error estables.
 5. La solución deberá poder demostrar la relación entre una operación sensible y su
    usuario, rol, proyecto y documento afectado.
-6. **[NECESITA ACLARACIÓN]** No están definidos los objetivos de disponibilidad,
-   tiempo de respuesta, retención de auditoría ni recuperación ante pérdida de datos.
+6. La disponibilidad objetivo será 99 % mensual y la respuesta p95 máxima de 2 s;
+   auditoría mínima de 5 años, copias nocturnas con RPO de 24 h y RTO de 4 h.
 
 ## Casos límite
 
@@ -275,28 +277,23 @@ proyecto o cliente fuera de su ámbito autorizado.
 4. Los mensajes y errores funcionales están identificados en español.
 5. Las pruebas de aceptación y de reglas de dominio cubren todos los criterios,
    conforme a la constitución del proyecto.
-6. Las dudas marcadas como `[NECESITA ACLARACIÓN]` tienen una decisión registrada
-   antes de considerar cerrada la funcionalidad.
+6. Las decisiones de negocio pendientes deberán registrarse antes de considerar
+   cerrada la funcionalidad.
 
-## Dudas abiertas
+## Decisiones registradas
 
-1. **[NECESITA ACLARACIÓN]** ¿El bloqueo se aplica por cuenta, por IP, por dispositivo
-   o por una combinación?
-2. **[NECESITA ACLARACIÓN]** ¿Cómo se reinicia la cuenta de intentos fallidos?
-3. **[NECESITA ACLARACIÓN]** ¿Se permiten varias sesiones activas por usuario?
-4. **[NECESITA ACLARACIÓN]** ¿Cuál es el mecanismo de recuperación y desbloqueo de
-   cuentas?
-5. **[NECESITA ACLARACIÓN]** ¿Qué roles están obligados a firmar NDA y no competencia?
-6. **[NECESITA ACLARACIÓN]** ¿Cuál es la vigencia, revocación y retención legal de un
-   acuerdo firmado?
-7. **[NECESITA ACLARACIÓN]** ¿Cuánto dura el acceso temporal del cliente y cuántas
-   veces puede utilizarse?
-8. **[NECESITA ACLARACIÓN]** ¿Puede un cliente representar varios proyectos o
-   únicamente uno?
-9. **[NECESITA ACLARACIÓN]** ¿Qué plazo de conservación tienen los eventos de
-   auditoría?
-10. **[NECESITA ACLARACIÓN]** ¿Qué datos personales deben ocultarse en auditorías,
-    exportaciones y notificaciones?
-11. **[NECESITA ACLARACIÓN]** ¿Qué roles operativos adicionales (ayudante, artista,
-    operador de máquina, supervisor) se formalizan en la primera versión y con qué
-    permisos?
+Las decisiones vigentes se detallan en `docs/decision-log.md`. Resumen:
+
+1. Bloqueo por cuenta durante 15 minutos al cuarto fallo; desbloqueo
+   administrativo anticipado permitido.
+2. Contador reiniciado con autenticación válida y al finalizar el bloqueo.
+3. Hasta tres sesiones activas por usuario, todas revocables.
+4. Recuperación y desbloqueo mediante SuperAdmin.
+5. NDA obligatorio para externos e internos con acceso a datos de clientes.
+6. Acuerdo vigente durante la relación contractual y conservado 5 años.
+7. Token de cliente válido 7 días, usos ilimitados hasta expirar y revocable.
+8. Un cliente puede representar varios proyectos con invitaciones independientes.
+9. Auditoría conservada al menos 5 años.
+10. Auditoría y notificaciones excluyen secretos, teléfonos y correos.
+11. Roles adicionales iniciales: ayudante, artista, operador de máquina y
+    supervisor, con permisos explícitos.

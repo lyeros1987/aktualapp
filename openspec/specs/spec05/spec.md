@@ -196,8 +196,8 @@ obra.
 5. Los mensajes de bloqueo, duplicidad, saldo y cierre deberán estar en español y
    utilizar códigos estables.
 6. La información financiera deberá quedar restringida a los roles autorizados.
-7. **[NECESITA ACLARACIÓN]** No están definidos los objetivos de disponibilidad,
-   tiempo de conciliación ni retención de documentos fiscales.
+7. La disponibilidad financiera objetivo será 99,5 %, la conciliación por proyecto
+   durará como máximo 10 segundos y los documentos fiscales se conservarán 7 años.
 
 ## Casos límite
 
@@ -242,22 +242,22 @@ obra.
    conforme a la constitución del proyecto.
 6. Ninguna operación financiera sensible puede sobrescribir su historial.
 
-## Dudas abiertas
+## Decisiones registradas
 
-1. **[NECESITA ACLARACIÓN]** ¿La regla del plan de cobros corresponde a `RN-CNT-01`,
-   `RN-CNT-02` o a ambas?
-2. **[NECESITA ACLARACIÓN]** ¿Qué porcentaje mínimo pagado permite liberar compras
-   y producción?
-3. **[NECESITA ACLARACIÓN]** ¿Quién puede aprobar una excepción al bloqueo por
-   anticipo?
-4. **[NECESITA ACLARACIÓN]** ¿Qué monedas y tipos de cambio se admitirán?
-5. **[NECESITA ACLARACIÓN]** ¿Qué jurisdicción y reglas fiscales aplican?
-6. **[NECESITA ACLARACIÓN]** ¿Qué política se aplica a sobrepagos, devoluciones y
-   contracargos?
-7. **[NECESITA ACLARACIÓN]** ¿Qué porcentaje de desviación activa la alerta contable?
-8. **[NECESITA ACLARACIÓN]** ¿El margen real incluye impuestos, gastos generales,
-   transporte, garantías y otros costos indirectos?
-9. **[NECESITA ACLARACIÓN]** ¿Qué roles pueden modificar un plan aprobado o reabrir
-   un cierre?
-10. **[NECESITA ACLARACIÓN]** ¿Cuánto tiempo deben conservarse comprobantes, pagos y
-    evidencias de cierre?
+Las decisiones vigentes se detallan en `docs/decision-log.md`. Resumen:
+
+1. RF-CNT-01 a RF-CNT-03 implementan RN-CNT-01; RF-CNT-06 implementa RN-CNT-02.
+2. Compras y producción requieren el anticipo inicial 100 % PAGADO.
+3. Excepción al bloqueo: solo Dirección General, con motivo, auditoría y máximo
+   72 horas de vigencia.
+4. Moneda única USD en v1; no se aplican tipos de cambio.
+5. Jurisdicción inicial Florida/EE. UU.; sales tax configurable y exenciones con
+   certificado.
+6. Sobrepago: saldo a favor; devoluciones y contracargos mediante movimientos
+   relacionados, sin sobrescribir.
+7. Alerta al quedar el margen real 5 puntos por debajo del estimado.
+8. Margen real: cobros menos facturas, subcontratas, mano de obra y transporte;
+   impuestos y gastos generales no imputados quedan fuera en v1.
+9. Planes y cierres solo los modifican Dirección General y Contador con motivo y
+   auditoría.
+10. Comprobantes, pagos y evidencias de cierre se conservan 7 años.

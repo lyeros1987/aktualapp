@@ -1,0 +1,22 @@
+# Local development tools and Python artifacts
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# OpenCode and editor local state
+.opencode/
+.DS_Store
+Thumbs.db

@@ -206,8 +206,8 @@ operativas de campo.
    español y utilizar códigos estables.
 5. Las aprobaciones y liberaciones deberán ser auditables y no deberán sobrescribir
    resultados anteriores.
-6. **[NECESITA ACLARACIÓN]** No están definidos los objetivos de disponibilidad,
-   tamaño máximo de evidencias ni tiempo de sincronización en campo.
+6. La disponibilidad objetivo será 99 %; cada evidencia tendrá un máximo de 20 MB
+   y la sincronización diferida de campo se completará en un máximo de 24 horas.
 
 ## Casos límite
 
@@ -247,22 +247,21 @@ operativas de campo.
    conforme a la constitución del proyecto.
 6. Los cambios de estado, aprobaciones, reprocesos y evidencias se pueden auditar.
 
-## Dudas abiertas
+## Decisiones registradas
 
-1. **[NECESITA ACLARACIÓN]** ¿Qué roles pueden aprobar cada etapa de pladur?
-2. **[NECESITA ACLARACIÓN]** ¿Qué fotografía o evidencia es obligatoria para aprobar
-   Frame y cada etapa posterior?
-3. **[NECESITA ACLARACIÓN]** ¿Se permiten frentes parciales o etapas paralelas dentro
-   de un mismo proyecto?
-4. **[NECESITA ACLARACIÓN]** ¿Qué precisión dimensional se considera aceptable en
-   cada tipo de mueble o panel?
-5. **[NECESITA ACLARACIÓN]** ¿Qué campos son obligatorios en una orden de taller?
-6. **[NECESITA ACLARACIÓN]** ¿Cuánto tiempo puede permanecer una tarea vencida antes
-   de escalarse?
-7. **[NECESITA ACLARACIÓN]** ¿Quién puede reabrir una inspección aprobada?
-8. **[NECESITA ACLARACIÓN]** ¿Cuántas fotografías y qué tamaño máximo se exige en
-   un reporte diario?
-9. **[NECESITA ACLARACIÓN]** ¿Cómo se corrigen horas reportadas después de su
-   aprobación?
-10. **[NECESITA ACLARACIÓN]** ¿Qué consecuencias operativas tiene declarar un
-    incumplimiento de política?
+Las decisiones vigentes se detallan en `docs/decision-log.md`. Resumen:
+
+1. El Project Manager aprueba las tres etapas; Dirección puede sustituirlo con
+   motivo registrado.
+2. Evidencias: Frame con nivel/plomo, Forrado con fijación y Finishero con
+   acabado y limpieza.
+3. Frentes paralelos permitidos, cada zona con su secuencia independiente.
+4. Carpintería y acabados usan inicialmente ±5 mm; configurable por material.
+5. Orden de taller: proyecto, BOM, plano, despiece, voltaje cuando aplique,
+   responsable y fecha.
+6. Escalado de tarea vencida: PM a las 24 h y Dirección a las 72 h.
+7. Solo el Project Manager puede reabrir una inspección, con motivo y nueva
+   inspección obligatoria.
+8. Reporte diario: mínimo dos fotografías, máximo 20 MB por archivo.
+9. Horas aprobadas se corrigen mediante ajuste explícito aprobado por PM.
+10. Incumplimientos se registran y notifican a Dirección, sin sanción automática.

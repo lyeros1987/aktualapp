@@ -124,7 +124,8 @@ servicios subcontratados y precio de venta.
 ### Requirement: RF-SAL-04 — Validación de rentabilidad
 
 El sistema deberá comparar el margen calculado con el mínimo permitido para el
-nicho del proyecto.
+nicho del proyecto. En v1 el mínimo inicial es del 25 % para todos los nichos y
+solo Dirección puede modificarlo.
 
 #### Scenario: Criterios de aceptación
 
@@ -172,7 +173,8 @@ de materiales.
 ### Requirement: RF-SAL-07 — Rectificación de medidas
 
 El sistema deberá registrar las medidas reales del sitio y compararlas con las
-medidas del diseño preliminar.
+medidas del diseño preliminar. La tolerancia técnica inicial es de ±5 mm para
+carpintería/acabados y ±15 mm para pladur/estructuras, configurable por material.
 
 #### Scenario: Criterios de aceptación
 
@@ -251,8 +253,8 @@ ofrecer al cliente las opciones de financiamiento disponibles.
    de error estables.
 5. Cada cambio de estado, aprobación, excepción y rectificación deberá ser
    trazable conforme a la constitución del proyecto.
-6. **[NECESITA ACLARACIÓN]** No está definido el tiempo máximo aceptable para
-   calcular una cotización ni para sincronizar un levantamiento de campo.
+6. El cálculo de una cotización tendrá un objetivo p95 de 5 segundos y la
+   sincronización diferida de campo deberá completarse en un máximo de 24 horas.
 
 ## Casos límite
 
@@ -293,25 +295,23 @@ ofrecer al cliente las opciones de financiamiento disponibles.
 6. No existen transiciones a compras o producción que dependan únicamente de una
    pantalla o de una validación visual.
 
-## Dudas abiertas
+## Decisiones registradas
 
-1. **[NECESITA ACLARACIÓN]** ¿Cuál es el margen mínimo de cada nicho?
-2. **[NECESITA ACLARACIÓN]** ¿El ejemplo del 35 % representa una regla vigente o
-   solamente una referencia?
-3. **[NECESITA ACLARACIÓN]** ¿Qué impuestos, descuentos y costos indirectos forman
-   parte del margen?
-4. **[NECESITA ACLARACIÓN]** ¿Qué tolerancia exacta aplica a carpintería, pladur,
-   estructuras y cada tipo de material?
-5. **[NECESITA ACLARACIÓN]** ¿Qué datos son obligatorios para convertir un lead en
-   proyecto?
-6. **[NECESITA ACLARACIÓN]** ¿Quién puede aprobar una excepción de rentabilidad?
-7. **[NECESITA ACLARACIÓN]** ¿Quién puede reabrir una cotización congelada?
-8. **[NECESITA ACLARACIÓN]** ¿Qué personas deben firmar el levantamiento de medidas?
-9. **[NECESITA ACLARACIÓN]** ¿Qué acciones concretas quedan bloqueadas por cada
-   severidad de punto crítico?
-10. **[NECESITA ACLARACIÓN]** ¿Se requiere funcionamiento sin conexión para todos los
-    levantamientos o solo para ciertos campos?
-11. **[NECESITA ACLARACIÓN]** ¿Qué opciones de financiamiento existen (entidad
-    financiera, plazos, tasas) y quién aprueba su ofrecimiento?
-12. **[NECESITA ACLARACIÓN]** ¿Qué plazo de seguimiento aplica a cada estado del
-    embudo comercial?
+Las decisiones vigentes se detallan en `docs/decision-log.md`. Resumen:
+
+1. Margen mínimo uniforme del 25 %, configurable por Dirección.
+2. El 35 % del documento fuente era un ejemplo, no una regla vigente.
+3. Margen calculado sin impuestos; descuentos y costos indirectos imputados se
+   incluyen como partidas explícitas.
+4. Tolerancia técnica inicial pendiente de confirmación: carpintería ±5 mm y
+   pladur/estructura ±15 mm; configurable por material.
+5. Conversión de lead: nombre, teléfono o correo, ubicación, nicho, canal y
+   vendedor responsable obligatorios.
+6. Excepciones de rentabilidad: Director General o SuperAdmin.
+7. Reapertura de cotización: solo Dirección con motivo, nueva versión y auditoría.
+8. Firman el levantamiento el medidor y el cliente o representante legal.
+9. Punto alto bloquea compras/producción afectada; medio, la siguiente etapa de
+   la zona; bajo, solo advierte.
+10. Medidas y reportes de obra admiten captura offline idempotente.
+11. Financiamiento mediante cuotas propias sin interés.
+12. Seguimiento: lead nuevo en 48 h; cotización enviada en 5 días laborables.

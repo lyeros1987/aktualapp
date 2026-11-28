@@ -1,0 +1,1 @@
+"""Notification and outbox domain."""

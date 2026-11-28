@@ -257,8 +257,8 @@ El sistema deberá registrar la salida, el tránsito y la recepción de los elem
 5. Los mensajes de rechazo, variación, sobrecosto y entrega deberán estar en español
    y tener códigos estables.
 6. Todas las operaciones sensibles deberán quedar auditadas según la constitución.
-7. **[NECESITA ACLARACIÓN]** No están definidos los tiempos máximos de notificación,
-   sincronización de inventario ni actualización de costos.
+7. Las notificaciones se emitirán en un máximo de 5 minutos; inventario y costos
+   se actualizarán en la misma transacción de negocio.
 
 ## Casos límite
 
@@ -306,24 +306,20 @@ El sistema deberá registrar la salida, el tránsito y la recepción de los elem
 6. Las operaciones de compra y pago no pueden continuar cuando falta una
    autorización obligatoria.
 
-## Dudas abiertas
+## Decisiones registradas
 
-1. **[NECESITA ACLARACIÓN]** ¿La tolerancia de diferencia de facturas es 2 %, 5 %
-   u otro valor según el tipo de compra?
-2. **[NECESITA ACLARACIÓN]** ¿La tolerancia se calcula por partida, por factura o
-   por orden completa?
-3. **[NECESITA ACLARACIÓN]** ¿Cuál es la fuente oficial de existencias y quién puede
-   corregir un inventario?
-4. **[NECESITA ACLARACIÓN]** ¿Se permiten reservas parciales y por cuánto tiempo?
-5. **[NECESITA ACLARACIÓN]** ¿Qué estados exactos puede tener una orden de compra?
-6. **[NECESITA ACLARACIÓN]** ¿Qué datos convierten una factura en comprobante fiscal
-   válido para el negocio?
-7. **[NECESITA ACLARACIÓN]** ¿Qué costos se incluyen en el presupuesto congelado y
-   en el costo real acumulado?
-8. **[NECESITA ACLARACIÓN]** ¿Quién puede aprobar un sobrecosto o un adendum?
-9. **[NECESITA ACLARACIÓN]** ¿Qué evidencias son obligatorias para cada tipo de
-   subcontrata?
-10. **[NECESITA ACLARACIÓN]** ¿Qué ocurre con materiales devueltos, dañados o
-    sobrantes?
-11. **[NECESITA ACLARACIÓN]** ¿Qué ventanas horarias y datos de ubicación se deben
-    comunicar al cliente?
+Las decisiones vigentes se detallan en `docs/decision-log.md`. Resumen:
+
+1. Tolerancia de facturas: 2 % por línea.
+2. La tolerancia se evalúa por partida, no por el total de la factura.
+3. El libro de movimientos es la fuente oficial; correcciones solo mediante
+   movimientos motivados y auditados.
+4. Reservas parciales permitidas, sin expiración automática en v1.
+5. Estados de compra: borrador, emitida, parcialmente recibida, recibida,
+   facturada, cerrada y cancelada.
+6. Comprobante válido: número, fecha, PDF, total e ítems; conservación 7 años.
+7. Costos incluidos: materiales, mano de obra, subcontratas y transporte imputado.
+8. Sobrecostos y adendums requieren aprobación de Dirección General.
+9. Subcontratas exigen ficha de conformidad y fotografías; planos cuando apliquen.
+10. Devoluciones, daños y sobrantes generan movimientos correctivos relacionados.
+11. Entregas con ventana de 2 h, aviso previo y datos de acceso restringidos.

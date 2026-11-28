@@ -1094,8 +1094,9 @@ proveedor o trabajador.
   información restringida.
 - La auditoría conservará la trazabilidad exigida, pero el acceso a datos
   personales quedará limitado.
-- **[NECESITA ACLARACIÓN]** Quedan por definir retención, anonimización y
-  eliminación exigidas por la jurisdicción aplicable.
+- Las reglas de retención, minimización y tratamiento de datos personales están
+  registradas en `docs/decision-log.md`; cualquier requisito legal adicional se
+  revisará antes de producción.
 
 ### Observabilidad
 
@@ -1109,7 +1110,8 @@ proveedor o trabajador.
 - Las migraciones serán versionadas y reproducibles.
 - Se realizarán copias de la base de datos y del almacenamiento de evidencias.
 - Se probará periódicamente la restauración, no solo la creación de copias.
-- **[NECESITA ACLARACIÓN]** Quedan por definir RPO, RTO y frecuencia de copias.
+- Se realizarán copias nocturnas con RPO de 24 horas y RTO de 4 horas, y se
+  comprobará periódicamente la restauración.
 
 ## 14. Preparación y finalización
 
@@ -1140,34 +1142,23 @@ Una funcionalidad estará terminada cuando:
 9. La documentación y la spec permanecen sincronizadas.
 10. `openspec validate` y la revisión de calidad no presentan fallos.
 
-## 15. Decisiones pendientes
+## 15. Decisiones registradas
 
-Estas decisiones no deben resolverse implícitamente durante la implementación:
+Las reglas funcionales y técnicas acordadas se mantienen en
+`docs/decision-log.md`. Destacan:
 
-1. **[NECESITA ACLARACIÓN]** Margen mínimo por nicho y si el 35 % es una regla
-   real o un ejemplo.
-2. **[NECESITA ACLARACIÓN]** Tolerancias definitivas de medidas por material y
-   especialidad.
-3. **[NECESITA ACLARACIÓN]** Tolerancia de facturas: el documento de negocio
-   contiene referencias al 2 % y al 5 %.
-4. **[NECESITA ACLARACIÓN]** Roles que deben firmar NDA y no competencia.
-5. **[NECESITA ACLARACIÓN]** Duración y reutilización del acceso temporal del
-   cliente.
-6. **[NECESITA ACLARACIÓN]** Política de sesiones simultáneas y recuperación de
-   cuentas.
-7. **[NECESITA ACLARACIÓN]** Monedas, tipos de cambio, impuestos y jurisdicción.
-8. **[NECESITA ACLARACIÓN]** Porcentaje de anticipo que permite liberar compras y
-   producción.
-9. **[NECESITA ACLARACIÓN]** Política de sobrepagos, devoluciones y contracargos.
-10. **[NECESITA ACLARACIÓN]** Componentes exactos del margen real y umbral de alerta.
-11. **[NECESITA ACLARACIÓN]** Roles que pueden reabrir estados, inspecciones o
-    cierres.
-12. **[NECESITA ACLARACIÓN]** Retención de auditoría, comprobantes, fotos, planos
-    y firmas.
-13. **[NECESITA ACLARACIÓN]** Volumen esperado de proyectos, usuarios, archivos y
-    operaciones concurrentes.
-14. **[NECESITA ACLARACIÓN]** Requisitos legales para firma electrónica y
-    conservación de acuerdos.
+1. Margen mínimo inicial del 25 % para todos los nichos.
+2. Tolerancia técnica inicial de medidas: carpintería ±5 mm y pladur/estructura
+   ±15 mm, pendiente de confirmación por el propietario.
+3. Diferencia máxima de factura frente a orden: 2 % por línea.
+4. Cobro estándar 40/40/20 y compras/producción solo con anticipo 100 % PAGADO.
+5. Bloqueo de cuenta, NDA, sesiones, portal de 7 días, USD, impuestos y
+   financiamiento definidos en el registro.
+6. Valores iniciales de concurrencia (25 usuarios), disponibilidad, retención,
+   copias (RPO 24 h/RTO 4 h) y evidencias de firma electrónica documentados.
+
+Cualquier cambio posterior exige actualizar primero la spec afectada y sus
+pruebas, conforme a la metodología SDD.
 
 ## 16. Riesgos y mitigaciones de diseño
 

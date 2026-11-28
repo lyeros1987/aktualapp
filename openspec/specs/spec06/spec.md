@@ -229,8 +229,9 @@ periodo desde las horas y trabajos reportados y aprobados.
   explícito, sin sobrescribir el cierre anterior.
 - **Cuando** se consulte un pago de nómina, **entonces** deberá poder
   rastrearse hasta los reportes y aprobaciones que lo originan.
-- **[NECESITA ACLARACIÓN]** El alcance exacto de nómina (impuestos laborales,
-  deducciones, anticipos) se definirá con el contador antes de implementar.
+- **Cuando** se cierre un periodo de nómina en v1, **entonces** el sistema deberá
+  generar la preparación y el reporte de horas/importes para el gestor externo;
+  impuestos laborales, deducciones y anticipos quedan fuera de alcance.
 
 ### Requirement: RF-ADM-09 — Mantenimientos programados y garantías
 
@@ -315,10 +316,9 @@ observado de materiales, maquinaria y mano de obra.
    públicos de los privados.
 5. Los mensajes visibles estarán en español con códigos de error estables; los
    identificadores técnicos en inglés.
-6. **[NECESITA ACLARACIÓN]** No están definidos el volumen objetivo de
-   usuarios concurrentes ni los tiempos de respuesta aceptables por operación.
-7. **[NECESITA ACLARACIÓN]** No está definida la retención histórica de KPIs y
-   periodos de nómina.
+6. El objetivo inicial será de 25 usuarios concurrentes y una respuesta p95
+   máxima de 2 segundos en operaciones habituales.
+7. Los KPIs y los periodos de nómina se conservarán durante 5 años.
 
 ## Casos límite
 
@@ -364,24 +364,18 @@ observado de materiales, maquinaria y mano de obra.
    autorización.
 7. Cada criterio de aceptación tiene pruebas automatizadas conforme a la
    constitución del proyecto.
-8. Las dudas `[NECESITA ACLARACIÓN]` tienen decisión registrada antes del
-   cierre.
+8. Las decisiones de negocio pendientes deberán registrarse antes del cierre.
 
-## Dudas abiertas
+## Decisiones registradas
 
-1. **[NECESITA ACLARACIÓN]** ¿Qué KPIs concretos son prioritarios para la
-   dirección en la primera versión?
-2. **[NECESITA ACLARACIÓN]** ¿La nómina se calculará completa en el sistema o
-   solo se preparará para un gestor externo?
-3. **[NECESITA ACLARACIÓN]** ¿Qué forma de pago aplica a cada rol (salario
-   fijo, por hora, por destajo)?
-4. **[NECESITA ACLARACIÓN]** ¿Quién es el dueño de cada dato maestro y con qué
-   frecuencia se depuran duplicados?
-5. **[NECESITA ACLARACIÓN]** ¿Qué tiempo de respuesta y escalado aplica a
-   consultas y reclamos?
-6. **[NECESITA ACLARACIÓN]** ¿Qué garantías estándar se ofrecen por nicho y
-   por cuánto tiempo?
-7. **[NECESITA ACLARACIÓN]** ¿La presencia digital será un sitio propio del
-   sistema o una integración con una web existente?
-8. **[NECESITA ACLARACIÓN]** ¿Se requiere multiorganización o multisucursal en
-   la primera versión?
+Las decisiones vigentes se detallan en `docs/decision-log.md`. Resumen:
+
+1. KPIs iniciales: margen, tareas a tiempo, reprocesos, días sin seguimiento y
+   días medios de cobro.
+2. Nómina v1: preparación y reporte para gestor externo, sin cálculo fiscal.
+3. Formas de pago: mensual, por hora y por orden; internos por hora por defecto.
+4. SuperAdmin es dueño de datos maestros; revisión trimestral de duplicados.
+5. Consultas: respuesta en 24 h laborables y escalado a las 72 h.
+6. Garantía estándar: 12 meses de mano de obra, configurable por proyecto.
+7. Portafolio público servido por el propio sistema.
+8. Una sola organización en v1; multiorganización fuera de alcance.

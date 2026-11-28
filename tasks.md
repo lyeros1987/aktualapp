@@ -26,7 +26,7 @@ T-075; retenciones → T-016).
 
 ## Fase 0 — Preparación
 
-- [ ] **T-001 · Decidir las dudas abiertas de las specs**
+- [x] **T-001 · Decidir las dudas abiertas de las specs**
   Registrar en cada spec la decisión de todo `[NECESITA ACLARACIÓN]` (márgenes
   por nicho, tolerancias, políticas de anticipo, sesiones, financiamiento,
   impuestos, nómina, retenciones).
@@ -35,7 +35,7 @@ T-075; retenciones → T-016).
     decisión escrita en el propio documento y `openspec validate --specs` pasa
     con 0 errores.
 
-- [ ] **T-002 · Glosario de dominio**
+- [x] **T-002 · Glosario de dominio**
   Estados, roles, nichos, unidades, monedas, etapas (Frame/Forrado/Finishero)
   y códigos de error estables, en un único documento.
   - RF: transversal (mensajes en español con códigos estables, constitución 10).
